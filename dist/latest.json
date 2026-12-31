@@ -1,6 +1,6 @@
 {
- "build": 3,
- "news": "A dated journal, notes at the end of a challenge, and breathwork.",
- "apk": "HEAD/dist/Mindfulness-3.apk",
- "sha256": "946c560914b5f96a337ca37d0cf0bb78e0a13be4e11daadad264f980bbec1d31"
+ "build": 4,
+ "news": "Soft blue joins the sage green.",
+ "apk": "HEAD/dist/Mindfulness-4.apk",
+ "sha256": "0fbf7c6b15cb67812ebeb772d4ec545f5b8359b15a170156a107194bd6f761d9"
 }
