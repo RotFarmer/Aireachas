@@ -43,7 +43,8 @@ li .t{flex:1;padding:12px 0;overflow-wrap:anywhere;white-space:pre-line;text-ali
 .leaf{fill:none;stroke:var(--sage);stroke-width:1.2}.on .leaf{fill:var(--sage);stroke:var(--sage)}.on .vein{stroke:var(--bg);stroke-width:1.1;fill:none}
 .grow1{animation:sprout .9s cubic-bezier(.3,1.6,.5,1) backwards;transform-box:fill-box;transform-origin:50% 100%}@keyframes sprout{from{transform:scale(0) rotate(-50deg)}}
 .stem{fill:none;stroke:var(--deep);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:130;animation:stem 1.2s ease-out}@keyframes stem{from{stroke-dashoffset:130}}
-.pick{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:8px}
+.combo{display:flex;border-bottom:1.5px solid var(--sage)}.combo:focus-within{border-color:var(--deep);box-shadow:0 1.5px var(--deep)}.combo input,.combo input:focus{flex:1;border:0;box-shadow:none}.combo button{width:44px;flex:none;color:var(--deep);display:grid;place-items:center;transition:transform .2s}[aria-expanded=true]+button{transform:rotate(180deg)}
+.opts{margin:0;max-height:38dvh;overflow-y:auto;background:var(--halo);border-radius:0 0 16px 16px}.opts li{min-height:50px;padding:0 14px;cursor:pointer;justify-content:space-between;overflow-wrap:anywhere}.opts li:last-child{border:0}.opts .soft{flex:none;font-size:14px}.opts [aria-selected=true]{background:color-mix(in srgb,var(--sage) 30%,var(--halo))}#edit.blue .opts{background:var(--mist)}h2:focus,input:focus-visible{outline:0;border-radius:0}
 #stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;font-size:14px;color:var(--soft);line-height:1.3}#stats b{display:block;font-size:40px;font-weight:300;line-height:1.2;color:var(--ink)}
 .bar{display:flex;align-items:center;justify-content:space-between}.bar button{width:48px;font-size:22px}
 #cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:15px;margin-top:8px}#cal button{padding:0;min-height:0;width:100%;aspect-ratio:1;border-radius:50%}#cal .n{background:var(--deep);color:var(--on)}#cal .b::after{content:"";position:absolute;bottom:13%;left:calc(50% - 2.5px);width:5px;height:5px;border-radius:50%;background:var(--deepblue)}#cal .n.b::after{background:light-dark(#b9dbee,#1f4a63)}#cal button{position:relative}#cal [aria-pressed=true]:not(.n){box-shadow:inset 0 0 0 1.5px var(--sage)}
@@ -70,8 +71,8 @@ dialog form>*+*{margin-top:20px}#party{text-align:center}#party svg{width:150px;
 <section id="v-challenge" hidden>
  <div id="ch-head"></div><div id="leaves"></div><div class="row" id="ch-act"></div>
  <form id="commit"><h2>Commit to one meditation for 30 days</h2><p class="soft" style="margin:6px 0 20px">A leaf fills in each day you do it. If you miss a day, it waits for you.</p>
-  <div class="row"><label class="grow">Meditation<input id="ch-name" maxlength="80" required autocomplete="off"></label><label class="min">Minutes<input id="ch-min" type="number" min="1" max="1440" inputmode="numeric"></label></div>
-  <div class="pick" id="ch-pick"></div><button class="go" style="margin-top:22px">I commit</button></form>
+  <div class="row" style="align-items:start"><div class="grow"><label for="ch-name">Meditation</label><div class="combo"><input id="ch-name" maxlength="80" required autocomplete="off" role="combobox" aria-expanded="false" aria-controls="ch-opts" placeholder="Choose or type"><button type="button" id="ch-chev" aria-label="Show saved"><svg viewBox="0 0 24 24" width="22" aria-hidden="true"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><ul class="opts" id="ch-opts" role="listbox" hidden></ul></div><label class="min">Minutes<input id="ch-min" type="number" min="1" max="1440" inputmode="numeric"></label></div>
+  <button class="go" style="margin-top:22px">I commit</button></form>
  <div id="past"></div>
 </section>
 <section id="v-notes" hidden>
@@ -88,16 +89,15 @@ dialog form>*+*{margin-top:20px}#party{text-align:center}#party svg{width:150px;
 </main>
 <nav aria-label="Main"><a href="#today">Today</a><a href="#challenge">Challenge</a><a href="#notes">Notes</a><a href="#history">History</a></nav>
 <div id="toast" role="status" hidden></div>
-<dialog id="edit" aria-labelledby="ed-title"><form method="dialog"><h2 id="ed-title">Edit</h2>
- <div class="pick" id="ed-pick"></div>
- <label id="l-name">Name<input id="ed-name" maxlength="80" autocomplete="off"></label><label id="l-text"><span id="ed-q">Note</span><textarea id="ed-text" maxlength="2000"></textarea></label>
+<dialog id="edit" aria-labelledby="ed-title"><form method="dialog"><h2 id="ed-title" tabindex="-1" autofocus>Edit</h2>
+ <div id="l-name"><label for="ed-name">Name</label><div class="combo"><input id="ed-name" maxlength="80" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="ed-opts" placeholder="Choose or type"><button type="button" id="ed-chev" aria-label="Show saved"><svg viewBox="0 0 24 24" width="22" aria-hidden="true"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><ul class="opts" id="ed-opts" role="listbox" hidden></ul></div><label id="l-text"><span id="ed-q">Note</span><textarea id="ed-text" maxlength="2000"></textarea></label>
  <label id="l-med">While practicing<select id="ed-med"></select></label><label id="l-min">Minutes, if you like<input id="ed-min" type="number" min="1" max="1440" inputmode="numeric"></label><label id="l-date">Date<input id="ed-date" type="date"></label>
  <div class="row" style="align-items:center"><button class="go" id="ed-save" type="submit">Save</button><button type="button" class="text" id="ed-x">Cancel</button><button type="button" class="text" id="ed-del" style="margin-left:auto">Remove</button></div></form></dialog>
 <dialog id="party" aria-labelledby="pa-title"><div id="pa-art"></div><h2 id="pa-title"></h2><p id="pa-text" class="soft"></p><label id="l-pa" style="text-align:start;margin-bottom:24px">What did you notice over these 30 days?<textarea id="pa-note" maxlength="4000"></textarea></label><button class="go" id="pa-ok">Continue</button></dialog>
 <script>
 {
 /* raise BUILD and rewrite NEWS with every release; see README */
-const BUILD=6,NEWS='The Add screen is back to how it was.';
+const BUILD=7,NEWS='The name field is now a picker: choose a saved one or type a new one.';
 const $=i=>document.getElementById(i),N=30,KEY='minfullness-v1'; /* KEY keeps its first spelling so saved data still loads */
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const norm=s=>String(s||'').trim().toLowerCase().replace(/\s+/g,' ');
@@ -130,8 +130,18 @@ const meds=(kind='sit',every)=>{const m=new Map(),c=kind==='sit'&&current(),live
  for(const x of names(kind))if(!m.has(norm(x.name)))m.set(norm(x.name),{name:x.name,min:x.last});if(live&&(!m.has(live)||m.get(live).hidden))m.set(live,{name:c.name,min:c.min});
  if(every&&kind==='sit')for(const x of all('challenge'))if(!m.has(norm(x.name)))m.set(norm(x.name),{name:x.name,min:x.min});
  return[...m.values()].filter(x=>every||!x.hidden).sort((a,b)=>(norm(b.name)===live)-(norm(a.name)===live))};
-/* every name entered before, removed ones included, to choose from */
-const picks=(id,l,f)=>{$(id).innerHTML=l.map(x=>`<button type="button" class="text">${esc(x.name)}</button>`).join('');$(id).onclick=e=>{const i=[...$(id).children].indexOf(e.target.closest('button'));if(i>=0)f(l[i])}};
+/* a field that is both a picker of everything entered before, removed ones included, and a place to type a new one */
+const combo=(id,src)=>{const f=$(id+'-name'),b=$(id+'-chev'),u=$(id+'-opts');let l=[],cur=-1;
+ const shut=()=>{u.hidden=true;f.setAttribute('aria-expanded','false');f.removeAttribute('aria-activedescendant')};
+ const show=every=>{const a=src(),q=norm(f.value);b.hidden=!a.length;l=every||!q||a.some(x=>norm(x.name)===q)?a:a.filter(x=>norm(x.name).includes(q));cur=-1;if(!l.length)return shut();
+  u.innerHTML=l.map((x,i)=>`<li role="option" id="${id}-o${i}" aria-selected="${norm(x.name)===q}"><span>${esc(x.name)}</span>${x.min?`<span class="soft">${x.min} min</span>`:''}</li>`).join('');u.hidden=false;f.setAttribute('aria-expanded','true')};
+ const take=i=>{f.value=l[i].name;$(id+'-min').value=l[i].min||'';shut();f.blur()};
+ f.onclick=()=>show(true);f.oninput=()=>show();
+ b.onpointerdown=u.onmousedown=e=>e.preventDefault();b.onclick=()=>u.hidden?show(true):shut();
+ u.onclick=e=>{const o=e.target.closest('li');if(o)take([...u.children].indexOf(o))};$(id+'-min').addEventListener('focus',shut);
+ f.onkeydown=e=>{if(e.key==='Escape'&&!u.hidden){e.preventDefault();shut()}else if(e.key==='Enter'&&!u.hidden&&cur>=0){e.preventDefault();take(cur)}
+  else if(/^Arrow(Down|Up)$/.test(e.key)){e.preventDefault();if(u.hidden)show(true);if(!l.length)return;cur=(cur+(e.key==='ArrowDown'?1:cur<0?0:-1)+l.length)%l.length;[...u.children].forEach((o,i)=>o.setAttribute('aria-selected',i===cur));u.children[cur].scrollIntoView({block:'nearest'});f.setAttribute('aria-activedescendant',id+'-o'+cur)}};
+ return()=>{shut();b.hidden=!src().length}};
 const practices=()=>[...new Map([...meds('sit',1),...meds('breath',1)].map(x=>[norm(x.name),x.name])).values()];
 const fail=e=>{console.warn(e);toast('That didn’t save. Please try again.')};
 const save=x=>{const old=items.get(x.id);items.set(x.id,x);render();return store.put(x).catch(e=>{old?items.set(x.id,old):items.delete(x.id);render();fail(e);throw e})};
@@ -158,7 +168,7 @@ async function sit(name,min,date,kind='sit'){
 }
 
 /* views */
-let locked=false;
+let locked=false,chReset=null;
 function render(){
  if(ready&&locked){locked=false;document.querySelectorAll('main button').forEach(b=>b.disabled=false)}
  now=today();const s=streak(),d=at(),c=current(),done=c?doneOn(c):[],M=meds(),over=c&&done.length>=N;
@@ -175,7 +185,7 @@ function render(){
  $('leaves').hidden=!c;const from=seen&&c&&seen.id===c.id&&tab==='challenge'?seen.n:done.length;if(c&&(tab==='challenge'||!seen||seen.id!==c.id))seen={id:c.id,n:done.length};
  if(c)$('leaves').innerHTML=Array.from({length:N},(_,i)=>`<svg viewBox="-20 -42 40 44" class="${i<done.length?'on':''}" aria-hidden="true"><g class="${i<done.length&&i>=from?'grow1':''}" ${i>=from?`style="animation-delay:${.2+(i-from)*.1}s"`:''}><path class="leaf" d="${LEAF}"/>${i<done.length?'<path class="vein" d="M0-2V-28"/>':''}</g></svg>`).join('');
  const t0=done.includes(now);$('ch-act').innerHTML=c&&!over?`${now<c.start?'<p class="soft">Starts tomorrow.</p>':`<button class="go" data-a="today" ${t0?'disabled':''}>${t0?'Done today':'Mark done today'}</button>`}<button class="text" data-a="quit">End challenge</button>`:'';$('commit').className=over?'gap':'';
- picks('ch-pick',meds('sit',1),x=>{$('ch-name').value=x.name;$('ch-min').value=x.min||''});
+ chReset||=combo('ch',()=>meds('sit',1));$('ch-chev').hidden=!meds('sit',1).length;
  const past=all('challenge').filter(x=>x!==c).sort((a,b)=>b.at-a.at);
  $('past').innerHTML=past.length?`<h2 class="gap">Past challenges</h2><ul>${past.map(x=>`<li><div class="t">${esc(x.name)}<small>${doneOn(x).length} of 30 days, from ${fmt(x.start,short)}</small>${esc(x.noticed||'')}</div><button class="more" data-e="${esc(x.id)}" aria-label="Edit what I noticed">⋯</button></li>`).join('')}</ul>`:'';
  /* notes */
@@ -202,7 +212,7 @@ const on=(id,f)=>$(id).addEventListener('submit',e=>{e.preventDefault();if(ready
 /* add to the list, or bring back one that was removed */
 const keep=(name,min,kind='med')=>{const x=all(kind).find(y=>norm(y.name)===norm(name));return x?(x.hidden?save({...x,name,min,hidden:false}):Promise.resolve()):save(make(kind,{name,min}))};
 on('commit',()=>{const n=$('ch-name').value.trim(),c=current();if(!n||c&&doneOn(c).length<N)return;const t=today(),again=c&&norm(c.name)===norm(n)&&doneOn(c).includes(t),m=mins('ch-min');
- $('ch-name').value=$('ch-min').value='';if(c)save({...c,ended:t}).catch(()=>{});keep(n,m).catch(()=>{});
+ $('ch-name').value=$('ch-min').value='';chReset?.();if(c)save({...c,ended:t}).catch(()=>{});keep(n,m).catch(()=>{});
  save(make('challenge',{name:n,min:m,start:again?plus(t,1):t})).then(()=>{toast('Committed. 30 leaves to go.');drift()},()=>{});scrollTo(0,0)});
 on('goal',()=>{const t=$('goal-text').value.trim();if(t){$('goal-text').value='';save(make('goal',{text:t})).catch(()=>{$('goal-text').value=t})}});
 $('j-add').onclick=()=>edit({kind:'benefit',text:'',date:at()});$('j-filter').onchange=e=>{e.target.blur();render()};
@@ -217,17 +227,19 @@ document.querySelector('main').addEventListener('click',e=>{const b=e.target.clo
  if(o)edit({kind:LIST[k],...meds(k)[o]});
  if(g){const x=items.get(g),met=x.met?null:today();save({...x,met}).then(()=>{if(met){toast('Goal reached. Congratulations!');drift()}},()=>{})}
  if(id)edit(items.get(id))});
+const edReset=combo('ed',()=>editing&&DID[editing.kind]&&!editing.name?meds(DID[editing.kind],1):[]);
 function edit(x){if(!x)return;editing=x;const k=x.kind,m=!!DID[k],isNew=m?!x.name:!x.id;
  $('ed-title').textContent=isNew?{med:'Add a meditation',bw:'Add breathwork',benefit:'New journal entry'}[k]:{med:'Edit meditation',bw:'Edit breathwork',goal:'Edit goal',benefit:'Edit entry',challenge:x.name}[k];
  $('l-name').hidden=$('l-min').hidden=!m;$('l-text').hidden=m;$('l-med').hidden=$('l-date').hidden=k!=='benefit';$('ed-del').hidden=isNew||k==='challenge';
  $('ed-q').textContent=k==='goal'?'What I’d like to accomplish':k==='challenge'?'What I noticed from this challenge':'What I noticed';
  $('ed-name').value=x.name||'';$('ed-text').value=(k==='challenge'?x.noticed:x.text)||'';$('ed-min').value=x.min||'';$('ed-date').value=x.date||'';$('ed-date').max=today();
- const have=m&&isNew?meds(DID[k]).map(y=>norm(y.name)):[];picks('ed-pick',m&&isNew?meds(DID[k],1).filter(y=>!have.includes(norm(y.name))):[],y=>{$('ed-name').value=y.name;$('ed-min').value=y.min||''});
+ edReset();$('edit').className=k==='bw'?'blue':'';$('ed-name').placeholder=!$('ed-chev').hidden?'Choose or type':'';
  const l=practices();if(x.med&&!l.includes(x.med))l.push(x.med);$('ed-med').innerHTML='<option value="">In general</option>'+l.map(n=>`<option ${n===x.med?'selected':''}>${esc(n)}</option>`).join('');$('edit').showModal()}
 $('edit').addEventListener('submit',e=>{e.preventDefault();const x=editing;
  if(DID[x.kind]){const K=DID[x.kind],n=$('ed-name').value.trim(),min=mins('ed-min'),k=norm(x.name);if(!n)return;
+  /* adding from a day's list means it was done that day, whether picked or new */
+  if(!x.name){const d=at();$('edit').close();if(sits(d,K).some(y=>norm(y.name)===norm(n)))return toast('That one is already ticked for this day.');return keep(n,min,x.kind).then(()=>sit(n,min,d,K),()=>{})}
   if(norm(n)!==k&&meds(K).some(y=>norm(y.name)===norm(n)))return toast('That one is already on your list.');$('edit').close();
-  if(!x.name)return keep(n,min,x.kind).catch(()=>{});
   /* a rename carries its history and challenge along; new minutes count from the day shown */
   const d=at(),w=[];for(const y of[...items.values()])if((y.kind===K||K==='sit'&&y.kind==='challenge')&&norm(y.name)===k){const o={...y,name:n};if(y.kind===K?y.date===d&&min!==(x.min||null):y===current())o.min=min;if(o.name!==y.name||o.min!==y.min)w.push(o)}else if(y.kind==='benefit'&&y.med&&norm(y.med)===k&&y.med!==n)w.push({...y,med:n});
   const old=x.id&&items.has(x.id)?items.get(x.id):null;Promise.all([...w,old?{...old,name:n,min}:make(x.kind,{name:n,min})].map(save)).catch(()=>{});return}
