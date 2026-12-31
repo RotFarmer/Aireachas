@@ -1,6 +1,6 @@
 {
- "build": 2,
- "news": "Simpler, sage green, and only your own meditations.",
- "apk": "HEAD/dist/Mindfulness-2.apk",
- "sha256": "6bc16781f4920ed933fefaf16442e8b44679f5bc4dd3770bc868d585f07c4a0f"
+ "build": 3,
+ "news": "A dated journal, notes at the end of a challenge, and breathwork.",
+ "apk": "HEAD/dist/Mindfulness-3.apk",
+ "sha256": "946c560914b5f96a337ca37d0cf0bb78e0a13be4e11daadad264f980bbec1d31"
 }
