@@ -1,9 +1,9 @@
 #!/bin/bash
 # Builds dist/Mindfulness-<version>.apk and dist/latest.json from index.html. No Gradle.
 # Ubuntu: apt-get install aapt zipalign apksigner dalvik-exchange android-sdk-platform-23
-# KEYSTORE and KEYPASS: the app's signing key (alias "mindfulness"). It is never committed.
+# Signs with android/key (alias "mindfulness"). Every update must use this same key.
 set -euo pipefail
-cd "$(dirname "$0")"; : "${KEYSTORE:?}" "${KEYPASS:?}"; export KEYPASS
+cd "$(dirname "$0")"; KEYSTORE=key/mindfulness-signing.p12; export KEYPASS=$(cat key/password.txt)
 JAR=/usr/lib/android-sdk/platforms/android-23/android.jar
 B=$(mktemp -d); trap 'rm -rf "$B"' EXIT; mkdir -p "$B"/{gen,cls,assets} ../dist
 N=$(grep -oP '(?<=const BUILD=)\d+' ../index.html)

@@ -21,11 +21,11 @@ The same page also runs as a claude.ai artifact (capabilities `db` and `user`), 
 ## Releasing an update
 
 1. Raise `BUILD` and rewrite `NEWS` in `index.html`.
-2. Run `KEYSTORE=mindfulness-signing.p12 KEYPASS=... android/build.sh` with the **original** signing key.
-   Android refuses an update signed with any other key.
+2. Run `android/build.sh`. It signs with the key in `android/key/`; never replace that key,
+   because Android refuses an update signed with any other.
 3. Update the download link above, then commit and push `dist/` to the default branch.
 
 The app reads `dist/latest.json` on the default branch each time it opens. If the build there is
 newer it offers "Update now", downloads the APK, checks its SHA-256 and hands it to Android's installer.
 
-Never commit the signing key or its password: this repository is public.
+The signing key and password are in this public repository by the owner's choice.
