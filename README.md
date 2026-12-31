@@ -1,11 +1,11 @@
 # Mindfulness
 
-An Android meditation tracker with a frog.
+A minimal Android meditation tracker.
 
-**[Download the APK](https://raw.githubusercontent.com/RotFarmer/Aireachas/HEAD/dist/Mindfulness-1.apk)** (Android 8 or newer)
+**[Download the APK](https://raw.githubusercontent.com/RotFarmer/Aireachas/HEAD/dist/Mindfulness-2.apk)** (Android 8 or newer)
 
-- **Today**: log meditations for today or an earlier day, and mark the challenge done
-- **Challenge**: commit to one meditation for 30 days and hop across 30 lily pads
+- **Today**: your own list of meditations; tap one when it's done, today or on an earlier day
+- **Challenge**: commit to one meditation for 30 days and fill in 30 leaves
 - **Notes**: goals, and benefits you've noticed
 - **History**: calendar, totals, longest streak, app updates
 

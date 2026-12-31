@@ -1,6 +1,6 @@
 {
- "build": 1,
- "news": "The first release.",
- "apk": "HEAD/dist/Mindfulness-1.apk",
- "sha256": "861538d3957e5bad37df58ce2b056869ad35dd2840e9be609911c429d160bf80"
+ "build": 2,
+ "news": "Simpler, sage green, and only your own meditations.",
+ "apk": "HEAD/dist/Mindfulness-2.apk",
+ "sha256": "6bc16781f4920ed933fefaf16442e8b44679f5bc4dd3770bc868d585f07c4a0f"
 }

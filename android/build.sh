@@ -13,7 +13,7 @@ s=open('../index.html').read()
 s,n=re.subn(r'<link rel="stylesheet" href="https://fonts\.[^>]+>','<link rel="stylesheet" href="fonts.css">',s);assert n==1
 open(sys.argv[1]+'/index.html','w').write(s)
 c=''
-for f,w in(('Fredoka','300 700'),('Nunito','200 1000')):
+for f,w in(('Nunito','200 1000'),):
     shutil.copy(f'fonts/{f.lower()}.woff2',sys.argv[1])
     shutil.copy(f'fonts/{f.lower()}-LICENSE.txt',sys.argv[1])
     c+=f"@font-face{{font-family:{f};font-weight:{w};src:url({f.lower()}.woff2) format('woff2')}}\n"
