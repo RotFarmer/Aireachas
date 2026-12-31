@@ -8,6 +8,7 @@ import android.content.res.Configuration;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.util.AtomicFile;
 import android.util.Log;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebResourceRequest;
@@ -83,6 +84,33 @@ public class MainActivity extends Activity {
     }
 
     class Bridge {
+        final AtomicFile data = new AtomicFile(new File(getFilesDir(), "data.json"));
+
+        /** Everything saved so far, or "" before the first save. */
+        @JavascriptInterface public String load() throws IOException {
+            synchronized (data) {
+                if (!data.getBaseFile().exists() && !new File(data.getBaseFile() + ".bak").exists()) return "";
+                return new String(data.readFully(), "UTF-8");
+            }
+        }
+
+        /** Returns only once the data is on disk. */
+        @JavascriptInterface public boolean store(String json) {
+            synchronized (data) {
+                FileOutputStream out = null;
+                try {
+                    out = data.startWrite();
+                    out.write(json.getBytes("UTF-8"));
+                    data.finishWrite(out);
+                    return true;
+                } catch (IOException e) {
+                    Log.w("Mindfulness", "Save failed", e);
+                    if (out != null) data.failWrite(out);
+                    return false;
+                }
+            }
+        }
+
         @JavascriptInterface public void update(final String path, final String sha256) {
             if (busy) return;
             busy = true;

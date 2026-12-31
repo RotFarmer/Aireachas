@@ -1,6 +1,6 @@
 {
- "build": 4,
- "news": "Soft blue joins the sage green.",
- "apk": "HEAD/dist/Mindfulness-4.apk",
- "sha256": "0fbf7c6b15cb67812ebeb772d4ec545f5b8359b15a170156a107194bd6f761d9"
+ "build": 5,
+ "news": "Remembers your meditations: tap one instead of typing it again.",
+ "apk": "HEAD/dist/Mindfulness-5.apk",
+ "sha256": "1684d7a218780f901aa1b44e40d52873918d6a48759b51e68aee696e7f459022"
 }

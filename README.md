@@ -2,7 +2,7 @@
 
 A minimal Android meditation tracker.
 
-**[Download the APK](https://raw.githubusercontent.com/RotFarmer/Aireachas/HEAD/dist/Mindfulness-4.apk)** (Android 8 or newer)
+**[Download the APK](https://raw.githubusercontent.com/RotFarmer/Aireachas/HEAD/dist/Mindfulness-5.apk)** (Android 8 or newer)
 
 - **Today**: your own list of meditations; tap one when it's done, today or on an earlier day; breathwork has its own list and streak
 - **Challenge**: commit to one meditation for 30 days and fill in 30 leaves
@@ -15,7 +15,7 @@ days; a missed day pauses it and does not reset it.
 ## How it's built
 
 `index.html` is the whole app. `android/` wraps it in a WebView and adds the updater.
-Entries are kept in the app's own storage on the phone.
+Entries are kept on the phone in the app's own file, `data.json`, written on every change.
 The same page also runs as a claude.ai artifact (capabilities `db` and `user`), with its own separate data.
 
 ## Releasing an update

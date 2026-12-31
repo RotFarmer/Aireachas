@@ -8,7 +8,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#eef2e8,#1b231c);--ink:light-dark(#2b392d,#e5ecdf);--soft:light-dark(#586a5a,#a5b5a2);--line:light-dark(#d2dccb,#334035);--halo:light-dark(#dbe5d2,#27332a);--sage:light-dark(#87a386,#8faa8c);--deep:light-dark(#4c6850,#a9c2a4);--on:light-dark(#fff,#1b231c);--blue:light-dark(#8db1c7,#7fa5bb);--deepblue:light-dark(#43677d,#a6c8dc);--mist:light-dark(#d5e4ec,#22343f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:104px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:170px}
 main,#hero{max-width:520px;margin:auto;padding-inline:24px}
 h1,h2,p{margin:0}h1{font-size:15px;font-weight:600;color:var(--soft)}h2{font-size:20px;font-weight:600;line-height:1.25;text-wrap:balance;overflow-wrap:anywhere}
 section{padding-top:32px}.gap{margin-top:44px}.soft{color:var(--soft)}
@@ -43,7 +43,7 @@ li .t{flex:1;padding:12px 0;overflow-wrap:anywhere;white-space:pre-line;text-ali
 .leaf{fill:none;stroke:var(--sage);stroke-width:1.2}.on .leaf{fill:var(--sage);stroke:var(--sage)}.on .vein{stroke:var(--bg);stroke-width:1.1;fill:none}
 .grow1{animation:sprout .9s cubic-bezier(.3,1.6,.5,1) backwards;transform-box:fill-box;transform-origin:50% 100%}@keyframes sprout{from{transform:scale(0) rotate(-50deg)}}
 .stem{fill:none;stroke:var(--deep);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:130;animation:stem 1.2s ease-out}@keyframes stem{from{stroke-dashoffset:130}}
-.pick{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:8px}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.pick button{background:var(--halo);border-radius:24px;padding:8px 18px;text-align:start;overflow-wrap:anywhere}#edit.blue .pick button{background:var(--mist);color:var(--deepblue)}
 #stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;font-size:14px;color:var(--soft);line-height:1.3}#stats b{display:block;font-size:40px;font-weight:300;line-height:1.2;color:var(--ink)}
 .bar{display:flex;align-items:center;justify-content:space-between}.bar button{width:48px;font-size:22px}
 #cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:15px;margin-top:8px}#cal button{padding:0;min-height:0;width:100%;aspect-ratio:1;border-radius:50%}#cal .n{background:var(--deep);color:var(--on)}#cal .b::after{content:"";position:absolute;bottom:13%;left:calc(50% - 2.5px);width:5px;height:5px;border-radius:50%;background:var(--deepblue)}#cal .n.b::after{background:light-dark(#b9dbee,#1f4a63)}#cal button{position:relative}#cal [aria-pressed=true]:not(.n){box-shadow:inset 0 0 0 1.5px var(--sage)}
@@ -89,7 +89,7 @@ dialog form>*+*{margin-top:20px}#party{text-align:center}#party svg{width:150px;
 <nav aria-label="Main"><a href="#today">Today</a><a href="#challenge">Challenge</a><a href="#notes">Notes</a><a href="#history">History</a></nav>
 <div id="toast" role="status" hidden></div>
 <dialog id="edit" aria-labelledby="ed-title"><form method="dialog"><h2 id="ed-title">Edit</h2>
- <div class="pick" id="ed-pick"></div>
+ <div id="l-pick"><p class="soft" id="pick-q" style="font-size:15px"></p><div class="pick" id="ed-pick"></div></div>
  <label id="l-name">Name<input id="ed-name" maxlength="80" autocomplete="off"></label><label id="l-text"><span id="ed-q">Note</span><textarea id="ed-text" maxlength="2000"></textarea></label>
  <label id="l-med">While practicing<select id="ed-med"></select></label><label id="l-min">Minutes, if you like<input id="ed-min" type="number" min="1" max="1440" inputmode="numeric"></label><label id="l-date">Date<input id="ed-date" type="date"></label>
  <div class="row" style="align-items:center"><button class="go" id="ed-save" type="submit">Save</button><button type="button" class="text" id="ed-x">Cancel</button><button type="button" class="text" id="ed-del" style="margin-left:auto">Remove</button></div></form></dialog>
@@ -97,7 +97,7 @@ dialog form>*+*{margin-top:20px}#party{text-align:center}#party svg{width:150px;
 <script>
 {
 /* raise BUILD and rewrite NEWS with every release; see README */
-const BUILD=4,NEWS='Soft blue joins the sage green.';
+const BUILD=5,NEWS='Remembers your meditations: tap one instead of typing it again.';
 const $=i=>document.getElementById(i),N=30,KEY='minfullness-v1'; /* KEY keeps its first spelling so saved data still loads */
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const norm=s=>String(s||'').trim().toLowerCase().replace(/\s+/g,' ');
@@ -133,7 +133,7 @@ const meds=(kind='sit',every)=>{const m=new Map(),c=kind==='sit'&&current(),live
 /* every name entered before, removed ones included, to choose from */
 const picks=(id,l,f)=>{$(id).innerHTML=l.map(x=>`<button type="button" class="text">${esc(x.name)}</button>`).join('');$(id).onclick=e=>{const i=[...$(id).children].indexOf(e.target.closest('button'));if(i>=0)f(l[i])}};
 const practices=()=>[...new Map([...meds('sit',1),...meds('breath',1)].map(x=>[norm(x.name),x.name])).values()];
-const fail=e=>{console.warn(e);toast('That didn’t save. Check your connection and try again.')};
+const fail=e=>{console.warn(e);toast('That didn’t save. Please try again.')};
 const save=x=>{const old=items.get(x.id);items.set(x.id,x);render();return store.put(x).catch(e=>{old?items.set(x.id,old):items.delete(x.id);render();fail(e);throw e})};
 const drop=x=>{items.delete(x.id);render();store.del(x.id).then(()=>toast('Deleted.',()=>save(x).catch(()=>{})),e=>{items.set(x.id,x);render();fail(e)})};
 const make=(kind,o)=>({id:kind+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,8),kind,at:Date.now(),...o});
@@ -222,7 +222,10 @@ function edit(x){if(!x)return;editing=x;const k=x.kind,m=!!DID[k],isNew=m?!x.nam
  $('l-name').hidden=$('l-min').hidden=!m;$('l-text').hidden=m;$('l-med').hidden=$('l-date').hidden=k!=='benefit';$('ed-del').hidden=isNew||k==='challenge';
  $('ed-q').textContent=k==='goal'?'What I’d like to accomplish':k==='challenge'?'What I noticed from this challenge':'What I noticed';
  $('ed-name').value=x.name||'';$('ed-text').value=(k==='challenge'?x.noticed:x.text)||'';$('ed-min').value=x.min||'';$('ed-date').value=x.date||'';$('ed-date').max=today();
- const have=m&&isNew?meds(DID[k]).map(y=>norm(y.name)):[];picks('ed-pick',m&&isNew?meds(DID[k],1).filter(y=>!have.includes(norm(y.name))):[],y=>{$('ed-name').value=y.name;$('ed-min').value=y.min||''});
+ /* everything entered before, one tap to do it again: back on the list if it was removed, and ticked for the day shown */
+ const K=DID[k],d=at(),again=m&&isNew?meds(K,1).filter(y=>!sits(d,K).some(z=>norm(z.name)===norm(y.name))):[];$('l-pick').hidden=!again.length;$('edit').className=k==='bw'?'blue':'';
+ $('pick-q').textContent=`Tap one you’ve added before to mark it done ${d===today()?'today':'on '+fmt(d,{month:'short',day:'numeric'})}`;$('l-name').firstChild.data=again.length?'Or add a new one':'Name';
+ picks('ed-pick',again,y=>{$('edit').close();keep(y.name,y.min||null,k).then(()=>sit(y.name,y.min||null,d,K),()=>{})});
  const l=practices();if(x.med&&!l.includes(x.med))l.push(x.med);$('ed-med').innerHTML='<option value="">In general</option>'+l.map(n=>`<option ${n===x.med?'selected':''}>${esc(n)}</option>`).join('');$('edit').showModal()}
 $('edit').addEventListener('submit',e=>{e.preventDefault();const x=editing;
  if(DID[x.kind]){const K=DID[x.kind],n=$('ed-name').value.trim(),min=mins('ed-min'),k=norm(x.name);if(!n)return;
@@ -244,8 +247,12 @@ const tick=()=>{if(today()!==now)render()};setInterval(tick,30000);document.addE
 /* storage: private database on claude.ai, this browser anywhere else */
 const note=t=>{$('note').hidden=!t;$('note').textContent=t||''};
 const local=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch{return[]}};
-const browser={put:async x=>{const l=local().filter(y=>y.id!==x.id);l.push(x);localStorage.setItem(KEY,JSON.stringify(l))},del:async id=>localStorage.setItem(KEY,JSON.stringify(local().filter(y=>y.id!==id)))};
-const useLocal=()=>{store=browser;items=new Map(local().map(x=>[x.id,x]));ready=true;render()};
+/* the Android app writes its own file at once; web storage there can lose the last few seconds when the app is swiped away */
+const file=window.Native?.load?window.Native:null;
+const read=()=>{const t=file?file.load():'';return t?JSON.parse(t):local()};
+const write=l=>{const t=JSON.stringify(l);if(file){if(!file.store(t))throw Error('not saved')}else localStorage.setItem(KEY,t)};
+const browser={put:async x=>write([...read().filter(y=>y.id!==x.id),x]),del:async id=>write(read().filter(y=>y.id!==id))};
+const useLocal=()=>{try{const l=read();if(file&&!file.load()&&l.length)write(l);items=new Map(l.map(x=>[x.id,x]))}catch(e){console.warn(e);return note('Your saved data couldn’t be read. Nothing was changed. Close the app and open it again.')}store=browser;ready=true;render()};
 async function open(){
  const cl=window.claude;if(!cl?.use)return useLocal();
  const slow=setTimeout(()=>note('Still reaching your saved data. Keep this open.'),10000);
