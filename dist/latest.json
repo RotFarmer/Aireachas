@@ -1,6 +1,6 @@
 {
- "build": 5,
- "news": "Remembers your meditations: tap one instead of typing it again.",
- "apk": "HEAD/dist/Mindfulness-5.apk",
- "sha256": "1684d7a218780f901aa1b44e40d52873918d6a48759b51e68aee696e7f459022"
+ "build": 6,
+ "news": "The Add screen is back to how it was.",
+ "apk": "HEAD/dist/Mindfulness-6.apk",
+ "sha256": "f075dca78f11e084a1bbeaea82cd69870186076cfc4cea4383798084bfea2da0"
 }

@@ -2,7 +2,7 @@
 
 A minimal Android meditation tracker.
 
-**[Download the APK](https://raw.githubusercontent.com/RotFarmer/Aireachas/HEAD/dist/Mindfulness-5.apk)** (Android 8 or newer)
+**[Download the APK](https://raw.githubusercontent.com/RotFarmer/Aireachas/HEAD/dist/Mindfulness-6.apk)** (Android 8 or newer)
 
 - **Today**: your own list of meditations; tap one when it's done, today or on an earlier day; breathwork has its own list and streak
 - **Challenge**: commit to one meditation for 30 days and fill in 30 leaves
