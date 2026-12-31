@@ -1,0 +1,2 @@
+<resources><color name="pond">#11686c</color><color name="sky">#ffd9c7</color>
+<style name="App" parent="@android:style/Theme.DeviceDefault.Light.NoActionBar"><item name="android:windowBackground">@color/pond</item><item name="android:statusBarColor">@color/sky</item><item name="android:windowLightStatusBar">true</item><item name="android:navigationBarColor">@color/pond</item></style></resources>

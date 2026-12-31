@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Minfullness</title>
-<meta name="claude:search" content="Minfullness is a meditation tracker and habit journal. Log each day's meditations, keep a day streak, commit to one meditation for 30 days, and write down goals and benefits. An illustrated pond with a breathing, cross-legged frog who hops across 30 lily pads as the challenge fills in. Also known as a mindfulness log or streak tracker.">
+<title>Mindfulness</title>
+<meta name="claude:search" content="Mindfulness is a meditation tracker and habit journal. Log each day's meditations, keep a day streak, commit to one meditation for 30 days, and write down goals and benefits. An illustrated pond with a breathing, cross-legged frog who hops across 30 lily pads as the challenge fills in. Also known as a mindfulness log or streak tracker.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap">
 <style>
@@ -70,10 +70,12 @@ dialog form>*+*{margin-top:14px}#party{text-align:center;overflow:visible}#party
 #toast{position:fixed;z-index:6;bottom:88px;left:50%;translate:-50%;width:max-content;max-width:calc(100% - 32px);background:#ffe27a;color:#3b2c00;font-weight:700;border-radius:18px;padding:10px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 6px 22px #0006;animation:up .35s cubic-bezier(.3,1.6,.5,1)}
 @keyframes up{from{transform:translateY(40px);opacity:0}}#toast button{background:#3b2c00;color:#fff;min-height:44px;padding:4px 14px}
 .petal{position:fixed;z-index:9;width:16px;height:22px;border-radius:80% 10% 80% 10%;pointer-events:none}
+#upd{background:#ffe27a;color:#3b2c00;padding:8px 16px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center;font-weight:700}#upd button{background:#3b2c00;color:#fff}
 #note{background:#ffe27a;color:#3b2c00;padding:10px 16px;text-align:center;font-weight:600}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.fly{transform:translate(520px,190px)}}
 </style></head><body>
 <p id="note" role="status" hidden></p>
+<div id="upd" role="status" hidden><span></span> <button>Update now</button></div>
 <header id="hero">
 <svg viewBox="0 0 800 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
 <defs><linearGradient id="gs" x2="0" y2="1"><stop style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient><linearGradient id="gw" x2="0" y2="1"><stop style="stop-color:var(--water)"/><stop offset="1" style="stop-color:var(--bg)"/></linearGradient></defs>
@@ -86,7 +88,7 @@ dialog form>*+*{margin-top:14px}#party{text-align:center;overflow:visible}#party
 <g class="fly"><g fill="#e9fbff" fill-opacity=".85"><ellipse class="wing" cx="-5" cy="-9" rx="4" ry="11"/><ellipse class="wing" cx="5" cy="-9" rx="4" ry="11"/></g><path d="M-19 0H12" stroke="#e8486f" stroke-width="4" stroke-linecap="round"/><circle cx="14" r="5" fill="#a92348"/></g>
 <g id="frog"></g>
 </svg>
-<div id="say"><h1>Minfullness</h1><div class="big" id="streak">Opening the pond</div><p id="line">Fetching your days…</p></div>
+<div id="say"><h1>Mindfulness</h1><div class="big" id="streak">Opening the pond</div><p id="line">Fetching your days…</p></div>
 </header>
 <main>
 <section id="v-today">
@@ -116,6 +118,7 @@ dialog form>*+*{margin-top:14px}#party{text-align:center;overflow:visible}#party
 <section id="v-history" hidden><div id="stats"></div><div class="two" style="margin-top:32px">
  <div><div class="nav2"><button id="prev" aria-label="Previous month">‹</button><h2 id="month"></h2><button id="next" aria-label="Next month">›</button></div><div id="cal"></div><p class="soft">Green is one meditation, pink is two or more. Tap a day to see or add to it.</p></div>
  <div><h2>Most practiced</h2><div id="top"></div></div></div>
+ <div class="row" id="about" style="margin-top:36px;align-items:center"><div class="grow"><h2>App updates</h2><p class="soft" id="ver"></p></div><button id="check">Check for updates</button></div>
 </section>
 </main>
 <nav aria-label="Main"><a href="#today">Today</a><a href="#challenge">Challenge</a><a href="#notes">Notes</a><a href="#history">History</a></nav>
@@ -127,6 +130,8 @@ dialog form>*+*{margin-top:14px}#party{text-align:center;overflow:visible}#party
 <dialog id="party" aria-labelledby="pa-title"><svg viewBox="0 0 200 180" aria-hidden="true" id="pa-frog"></svg><h2 id="pa-title"></h2><p id="pa-text"></p><button class="go" id="pa-ok">Ribbit</button></dialog>
 <script>
 {
+/* raise BUILD and rewrite NEWS with every release; see README */
+const BUILD=1,NEWS='The first release.';
 const $=i=>document.getElementById(i),N=30,KEY='minfullness-v1';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const norm=s=>String(s||'').trim().toLowerCase().replace(/\s+/g,' ');
@@ -195,7 +200,9 @@ async function sit(name,min,date){
 
 /* views */
 const chips=(id,to,f)=>{$(id).innerHTML=choices().slice(0,8).map(n=>`<button type="button">${esc(n)}</button>`).join('');$(id).onclick=e=>{const b=e.target.closest('button');if(b){$(to).value=b.textContent;f?.(b.textContent)}}};
+let locked=false;
 function render(){
+ if(ready&&locked){locked=false;document.querySelectorAll('main button').forEach(b=>b.disabled=false)}
  now=today();const s=streak(),d=at(),c=current(),done=c?doneOn(c):[],has=sits(now).length;
  if(ready){$('streak').textContent=s?plural(s,'day')+' in a row':'Sit with the frog';
  $('line').textContent=s?(has?'Today is in. Well done.':`Meditate today to make it ${s+1}.`):all('sit').length?`A fresh start. Your best is ${plural(best(),'day')}.`:'Log a meditation to start your streak.'}
@@ -225,8 +232,7 @@ function render(){
  $('month').textContent=f.toLocaleDateString(undefined,{month:'long',year:'numeric'});$('next').disabled=m>=now.slice(0,7);
  $('cal').innerHTML=[0,1,2,3,4,5,6].map(i=>`<span class="soft">${new Date(2023,0,1+i).toLocaleDateString(undefined,{weekday:'short'})}</span>`).join('')+'<span></span>'.repeat(f.getDay())+Array.from({length:len},(_,i)=>{const x=m+'-'+String(i+1).padStart(2,'0'),n=sits(x).length;return `<button data-d="${x}" class="${n?n>1?'n2':'n1':''}" aria-pressed="${x===d}" ${x>now?'disabled':''} aria-label="${fmt(x)}, ${plural(n,'meditation')}">${i+1}</button>`}).join('');
  const T=names().slice(0,8);$('top').innerHTML=T.map(x=>`<div class="m"><div><b>${esc(x.name)}</b><span>${plural(x.n,'time')}${x.min?`, ${x.min} min`:''}</span></div><div class="bar"><i style="width:${x.n/T[0].n*100}%"></i></div></div>`).join('')||'<p class="soft">Your favourites will show up here.</p>';
- document.querySelectorAll('main button').forEach(b=>{if(!ready)b.disabled=true});
- if(ready)document.querySelectorAll('main form button').forEach(b=>b.disabled=false);
+ if(!ready){locked=true;document.querySelectorAll('main button').forEach(b=>b.disabled=true)}
 }
 function meds(id,v=''){const l=choices();if(v&&!l.includes(v))l.push(v);$(id).innerHTML='<option value="">In general</option>'+l.map(n=>`<option ${n===v?'selected':''}>${esc(n)}</option>`).join('')}
 function pond(){
@@ -289,6 +295,18 @@ async function open(){
   if(sure&&!moved){moved=true;const l=local().filter(x=>!items.has(x.id));Promise.all(l.map(x=>store.put(x))).then(()=>{try{localStorage.removeItem(KEY)}catch{}},console.warn)}
  },e=>{console.warn(e);clearTimeout(slow);ready=false;render();note('Lost touch with your saved data. Reload the page to try again.')});
 }
+/* updates, in the Android app only: Native (MainActivity.java) downloads and installs, the phone asks before replacing the app */
+const nat=window.Native;let rel=null;
+$('about').hidden=!nat;$('ver').textContent=`Version ${BUILD}. ${NEWS}`;
+async function check(){const x=await(await fetch('https://raw.githubusercontent.com/RotFarmer/Aireachas/HEAD/dist/latest.json?t='+Date.now(),{cache:'no-store'})).json();
+ rel=x.build>BUILD?x:null;$('upd').hidden=!rel;if(rel)$('upd').firstElementChild.textContent=`Version ${x.build} is ready. ${x.news||''}`;return rel}
+const upB=$('upd').lastElementChild,upText=(t,busy)=>{upB.textContent=t;upB.disabled=!!busy};
+upB.onclick=()=>{if(rel){upText('Starting…',1);nat.update(String(rel.apk),String(rel.sha256))}};
+window.onUpdate=(state,n)=>{if(state==='progress')upText(`Downloading ${n}%`,1);else if(state==='confirm')upText('Update now');
+ else{upText('Update now');toast({allow:'Allow installs from Mindfulness, then tap Update now again.',cancel:'Update cancelled. Your data is untouched.',error:'The update didn’t work. Check your connection and try again.'}[state]||state)}};
+$('check').onclick=async()=>{const b=$('check');b.disabled=true;b.textContent='Checking…';try{if(await check())scrollTo(0,0);else toast('You’re on the newest version.')}catch(e){console.warn(e);toast('Couldn’t check for updates. Are you online?')}b.disabled=false;b.textContent='Check for updates'};
+if(nat){try{const k=KEY+'-build',was=+localStorage.getItem(k);if(was&&was<BUILD)toast(`Updated to version ${BUILD}. ${NEWS}`);localStorage.setItem(k,BUILD)}catch{}
+ check().catch(console.warn);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!upB.disabled)check().catch(()=>{})})}
 /* a new version of the page keeps what was being typed */
 const F=['log-name','log-min','ch-name','ch-min','goal-text','ben-text'],E=['ed-name','ed-text','ed-min','ed-date','ed-med'],hot=window.claude?.hot;
 hot?.snapshot?.(()=>({v:F.map(i=>$(i).value),sel,mon,ed:$('edit').open?[items.get(editing),E.map(i=>$(i).value)]:null}));
