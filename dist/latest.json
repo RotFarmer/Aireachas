@@ -1,6 +1,6 @@
 {
- "build": 7,
- "news": "The name field is now a picker: choose a saved one or type a new one.",
- "apk": "HEAD/dist/Mindfulness-7.apk",
- "sha256": "2f0651464d088f8c81b0d2e80252364689b4d7af7859adc124651994a40fdd46"
+ "build": 8,
+ "news": "See streaks on the calendar, and every challenge you complete.",
+ "apk": "HEAD/dist/Mindfulness-8.apk",
+ "sha256": "2bec4c8b532e59411cd1f96c95db2d00b1893910d35d727d717329382128082c"
 }

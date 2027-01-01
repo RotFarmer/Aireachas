@@ -2,12 +2,12 @@
 
 A minimal Android meditation tracker.
 
-**[Download the APK](https://raw.githubusercontent.com/RotFarmer/Aireachas/HEAD/dist/Mindfulness-7.apk)** (Android 8 or newer)
+**[Download the APK](https://raw.githubusercontent.com/RotFarmer/Aireachas/HEAD/dist/Mindfulness-8.apk)** (Android 8 or newer)
 
 - **Today**: your own list of meditations; tap one when it's done, today or on an earlier day; breathwork has its own list and streak
-- **Challenge**: commit to one meditation for 30 days and fill in 30 leaves
+- **Challenge**: commit to one meditation for 30 days and fill in 30 leaves; completed challenges are kept in a list
 - **Notes**: goals, and a dated journal that can be filtered by practice (notes from finished challenges appear here too)
-- **History**: calendar, totals, longest streak, app updates
+- **History**: calendar with meditation and breathwork streaks as bands, totals, app updates
 
 The main streak is consecutive days with at least one meditation; breathwork is counted separately. A challenge needs 30 completed
 days; a missed day pauses it and does not reset it.

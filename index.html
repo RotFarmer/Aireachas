@@ -47,7 +47,9 @@ li .t{flex:1;padding:12px 0;overflow-wrap:anywhere;white-space:pre-line;text-ali
 .opts{margin:0;max-height:38dvh;overflow-y:auto;background:var(--halo);border-radius:0 0 16px 16px}.opts li{min-height:50px;padding:0 14px;cursor:pointer;justify-content:space-between;overflow-wrap:anywhere}.opts li:last-child{border:0}.opts .soft{flex:none;font-size:14px}.opts [aria-selected=true]{background:color-mix(in srgb,var(--sage) 30%,var(--halo))}#edit.blue .opts{background:var(--mist)}h2:focus,input:focus-visible{outline:0;border-radius:0}
 #stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;font-size:14px;color:var(--soft);line-height:1.3}#stats b{display:block;font-size:40px;font-weight:300;line-height:1.2;color:var(--ink)}
 .bar{display:flex;align-items:center;justify-content:space-between}.bar button{width:48px;font-size:22px}
-#cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:15px;margin-top:8px}#cal button{padding:0;min-height:0;width:100%;aspect-ratio:1;border-radius:50%}#cal .n{background:var(--deep);color:var(--on)}#cal .b::after{content:"";position:absolute;bottom:13%;left:calc(50% - 2.5px);width:5px;height:5px;border-radius:50%;background:var(--deepblue)}#cal .n.b::after{background:light-dark(#b9dbee,#1f4a63)}#cal button{position:relative}#cal [aria-pressed=true]:not(.n){box-shadow:inset 0 0 0 1.5px var(--sage)}
+#cal{display:grid;grid-template-columns:repeat(7,1fr);row-gap:8px;text-align:center;font-size:15px;margin-top:8px}#cal button{padding:0;min-height:46px;display:block;width:100%}#cal b{display:grid;place-items:center;height:36px;font-weight:400}#cal b u{text-decoration:none;width:32px;height:32px;line-height:32px;border-radius:50%}#cal [aria-pressed=true] u{box-shadow:inset 0 0 0 1.5px var(--deep)}#cal i{display:block;height:5px;margin-top:3px}
+.m1{background:color-mix(in srgb,var(--sage) 50%,var(--bg))}.b1{background:var(--blue)}.s{border-start-start-radius:18px;border-end-start-radius:18px;margin-inline-start:3px}.e{border-start-end-radius:18px;border-end-end-radius:18px;margin-inline-end:3px}
+#ch-head:empty~#past h2:first-child,#ch-head:empty~#past:empty+form{margin-top:0}#streaks li{min-height:48px;border:0}#streaks{margin-top:14px}#streaks i{width:26px;height:16px;border-radius:8px;flex:none}#streaks .b1{height:5px}#streaks .t{padding:4px 0}
 nav{position:fixed;z-index:5;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding:4px max(12px,calc(50vw - 260px)) max(4px,env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr)}
 nav a{color:var(--soft);text-decoration:none;font-size:15px;text-align:center;padding:14px 0}nav a[aria-current]{color:var(--ink);font-weight:700}
 dialog{border:0;border-radius:28px;background:var(--bg);color:var(--ink);width:min(400px,calc(100% - 40px));padding:28px;max-height:90dvh}dialog::backdrop{background:#101a12a6}
@@ -70,10 +72,10 @@ dialog form>*+*{margin-top:20px}#party{text-align:center}#party svg{width:150px;
 </section>
 <section id="v-challenge" hidden>
  <div id="ch-head"></div><div id="leaves"></div><div class="row" id="ch-act"></div>
- <form id="commit"><h2>Commit to one meditation for 30 days</h2><p class="soft" style="margin:6px 0 20px">A leaf fills in each day you do it. If you miss a day, it waits for you.</p>
+ <div id="past"></div>
+ <form id="commit" class="gap"><h2>Commit to one meditation for 30 days</h2><p class="soft" style="margin:6px 0 20px">A leaf fills in each day you do it. If you miss a day, it waits for you.</p>
   <div class="row" style="align-items:start"><div class="grow"><label for="ch-name">Meditation</label><div class="combo"><input id="ch-name" maxlength="80" required autocomplete="off" role="combobox" aria-expanded="false" aria-controls="ch-opts" placeholder="Choose or type"><button type="button" id="ch-chev" aria-label="Show saved"><svg viewBox="0 0 24 24" width="22" aria-hidden="true"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><ul class="opts" id="ch-opts" role="listbox" hidden></ul></div><label class="min">Minutes<input id="ch-min" type="number" min="1" max="1440" inputmode="numeric"></label></div>
   <button class="go" style="margin-top:22px">I commit</button></form>
- <div id="past"></div>
 </section>
 <section id="v-notes" hidden>
  <h2>Goals</h2><form id="goal" class="row"><label class="grow">What I’d like to accomplish<input id="goal-text" maxlength="300" required autocomplete="off"></label><button class="text">Add</button></form><ul id="goals"></ul>
@@ -82,7 +84,7 @@ dialog form>*+*{margin-top:20px}#party{text-align:center}#party svg{width:150px;
 </section>
 <section id="v-history" hidden><div id="stats"></div>
  <div class="bar gap"><button id="prev" aria-label="Previous month">‹</button><h2 id="month"></h2><button id="next" aria-label="Next month">›</button></div><div id="cal"></div>
- <p class="soft" id="cal-key" style="font-size:15px;margin-top:10px">A small dot marks breathwork.</p>
+ <ul id="streaks"></ul>
  <ul id="top" class="gap"></ul>
  <div class="row gap" id="about" style="align-items:center"><p class="soft grow" id="ver"></p><button class="text" id="check">Check for updates</button></div>
 </section>
@@ -97,7 +99,7 @@ dialog form>*+*{margin-top:20px}#party{text-align:center}#party svg{width:150px;
 <script>
 {
 /* raise BUILD and rewrite NEWS with every release; see README */
-const BUILD=7,NEWS='The name field is now a picker: choose a saved one or type a new one.';
+const BUILD=8,NEWS='See streaks on the calendar, and every challenge you complete.';
 const $=i=>document.getElementById(i),N=30,KEY='minfullness-v1'; /* KEY keeps its first spelling so saved data still loads */
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const norm=s=>String(s||'').trim().toLowerCase().replace(/\s+/g,' ');
@@ -121,8 +123,10 @@ const LIST={sit:'med',breath:'bw'},DID={med:'sit',bw:'breath'};
 const sits=(d,k='sit')=>all(k).filter(x=>!d||x.date===d).sort((a,b)=>a.at-b.at);
 const at=()=>sel||today();
 const streak=(k='sit')=>{const s=new Set(all(k).map(x=>x.date));let d=today(),n=0;if(!s.has(d))d=plus(d,-1);while(s.has(d)){n++;d=plus(d,-1)}return n};
-const best=()=>{let m=0,r=0,p='';for(const d of [...new Set(all('sit').map(x=>x.date))].sort()){r=p&&plus(p,1)===d?r+1:1;m=Math.max(m,r);p=d}return m};
+const best=(k='sit')=>{let m=0,r=0,p='';for(const d of [...new Set(all(k).map(x=>x.date))].sort()){r=p&&plus(p,1)===d?r+1:1;m=Math.max(m,r);p=d}return m};
 const doneOn=c=>[...new Set(all('sit').filter(x=>norm(x.name)===norm(c.name)&&x.date>=c.start&&(!c.ended||x.date<=c.ended)).map(x=>x.date))].sort().slice(0,N);
+/* once a challenge is over its completion is stamped, so later edits to old days can't take it away */
+const won=c=>!!c.completed||doneOn(c).length>=N,wonOn=c=>c.completed||doneOn(c)[N-1];
 const current=()=>all('challenge').filter(c=>!c.ended).sort((a,b)=>b.at-a.at)[0];
 const names=(k='sit')=>{const m=new Map();for(const x of all(k).sort((a,b)=>a.at-b.at)){const k=norm(x.name),o=m.get(k)||{name:x.name,n:0,min:0};o.n++;o.min+=x.min||0;o.last=x.min;m.set(k,o)}return[...m.values()]};
 /* the person's own list: saved ones, plus any practised or committed to before they were saved */
@@ -160,7 +164,7 @@ async function sit(name,min,date,kind='sit'){
  const s0=streak(),c=current(),n0=c?doneOn(c).length:0;just='sit'+norm(name);
  const p=save(make('sit',{name:name.trim(),min,date}));just='';try{await p}catch{return}
  const s=streak(),n=c?doneOn(c).length:0,m=MILE.filter(x=>x>s0&&x<=s).pop();
- if(n===N&&n0<N)party('30 days. You did it!',`You kept your commitment to ${c.name}.${m?` That’s also ${s} days in a row.`:''} Congratulations!`,c);
+ if(n===N&&n0<N)party('30 days. You did it!',`You kept your commitment to ${c.name}, and it’s saved with your completed challenges.${m?` That’s also ${s} days in a row.`:''} Congratulations!`,c);
  else if(m)party(`${s} days in a row`,`Congratulations on keeping your streak going.${n>n0?` ${c.name} is at day ${n} of 30.`:''}`);
  else if(s>s0){toast(s===1?'Day one. Your streak has started.':`${s} days in a row. Congratulations!`);drift()}
  else if(n>n0)toast(`Day ${n} of 30.`);
@@ -180,14 +184,16 @@ function render(){
  rows('meds','sit',M,'Add the meditations you practice, then tap one when you’ve done it.');rows('breaths','breath',meds('breath'),'');
  const bs=streak('breath');$('b-streak').textContent=bs?plural(bs,'day')+' in a row':'';
  /* challenge */
+ const P0=all('challenge');
  $('commit').hidden=!!c&&!over;
- $('ch-head').innerHTML=c?`<h2>${esc(c.name)}</h2><p class="soft">${over?'All 30 days complete':`${done.length} of 30 days`}</p>${over?`${c.noticed?`<p class="q">${esc(c.noticed)}</p>`:''}<button class="text" data-e="${esc(c.id)}">${c.noticed?'Edit what I noticed':'Add what I noticed'}</button>`:''}`:'';
+ $('ch-head').innerHTML=c?`<h2>${esc(c.name)}</h2><p class="soft">${over?'All 30 days complete':`${done.length} of 30 days`}</p>`:'';
  $('leaves').hidden=!c;const from=seen&&c&&seen.id===c.id&&tab==='challenge'?seen.n:done.length;if(c&&(tab==='challenge'||!seen||seen.id!==c.id))seen={id:c.id,n:done.length};
  if(c)$('leaves').innerHTML=Array.from({length:N},(_,i)=>`<svg viewBox="-20 -42 40 44" class="${i<done.length?'on':''}" aria-hidden="true"><g class="${i<done.length&&i>=from?'grow1':''}" ${i>=from?`style="animation-delay:${.2+(i-from)*.1}s"`:''}><path class="leaf" d="${LEAF}"/>${i<done.length?'<path class="vein" d="M0-2V-28"/>':''}</g></svg>`).join('');
- const t0=done.includes(now);$('ch-act').innerHTML=c&&!over?`${now<c.start?'<p class="soft">Starts tomorrow.</p>':`<button class="go" data-a="today" ${t0?'disabled':''}>${t0?'Done today':'Mark done today'}</button>`}<button class="text" data-a="quit">End challenge</button>`:'';$('commit').className=over?'gap':'';
+ const t0=done.includes(now);$('ch-act').innerHTML=c&&!over?`${now<c.start?'<p class="soft">Starts tomorrow.</p>':`<button class="go" data-a="today" ${t0?'disabled':''}>${t0?'Done today':'Mark done today'}</button>`}<button class="text" data-a="quit">End challenge</button>`:'';$('commit').className=P0.length?'gap':'';
  chReset||=combo('ch',()=>meds('sit',1));$('ch-chev').hidden=!meds('sit',1).length;
- const past=all('challenge').filter(x=>x!==c).sort((a,b)=>b.at-a.at);
- $('past').innerHTML=past.length?`<h2 class="gap">Past challenges</h2><ul>${past.map(x=>`<li><div class="t">${esc(x.name)}<small>${doneOn(x).length} of 30 days, from ${fmt(x.start,short)}</small>${esc(x.noticed||'')}</div><button class="more" data-e="${esc(x.id)}" aria-label="Edit what I noticed">⋯</button></li>`).join('')}</ul>`:'';
+ const P=all('challenge').sort((a,b)=>b.at-a.at),W=P.filter(won),Q=P.filter(x=>x.ended&&!won(x));
+ const past=(t,l,sub)=>l.length?`<h2 class="gap">${t}</h2><ul>${l.map(x=>`<li><svg class="ring" viewBox="-20 -42 40 44" aria-hidden="true"><path d="${LEAF}" style="stroke-dasharray:none;stroke:var(--sage);${won(x)?'fill:var(--sage)':''}"/></svg><div class="t">${esc(x.name)}<small>${sub(x)}</small>${esc(x.noticed||'')}</div><button class="${x.noticed?'more':'text'}" data-e="${esc(x.id)}" aria-label="${x.noticed?'Edit':'Add'} what I noticed">${x.noticed?'⋯':'Add note'}</button></li>`).join('')}</ul>`:'';
+ $('past').innerHTML=past(W.length>1?`${W.length} completed challenges`:'Completed challenges',W,x=>`${fmt(x.start,short)} to ${fmt(wonOn(x),short)}`)+past('Ended early',Q,x=>`${doneOn(x).length} of 30 days, from ${fmt(x.start,short)}`);
  /* notes */
  $('goals').innerHTML=all('goal').sort((a,b)=>!!a.met-!!b.met||b.at-a.at).map(x=>`<li class="${x.met?'met':''}"><button class="tick" data-g="${esc(x.id)}" aria-pressed="${!!x.met}"><svg class="ring" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13"/><path d="M8.5 14.5l4 4 7.5-8.5"/></svg><span class="t"><span>${esc(x.text)}</span></span></button><button class="more" data-e="${esc(x.id)}" aria-label="Edit goal">⋯</button></li>`).join('');
  const J=[...all('benefit'),...all('challenge').filter(x=>x.noticed).map(x=>({id:x.id,at:x.at,text:x.noticed,date:x.noticedOn||x.start,med:x.name,ch:1}))].sort((a,b)=>b.date.localeCompare(a.date)||b.at-a.at);
@@ -195,11 +201,13 @@ function render(){
  if(document.activeElement!==jf||!want)jf.innerHTML='<option value="">Everything</option>'+jm.map(n=>`<option value="${esc(n)}" ${norm(n)===want?'selected':''}>${esc(n)}</option>`).join('');
  $('bens').innerHTML=J.filter(x=>!want||norm(x.med)===want).map(x=>`<li><div class="t"><small>${fmt(x.date,short)}${x.med?', '+esc(x.med):''}${x.ch?', 30 day challenge':''}</small>${esc(x.text)}</div><button class="more" data-e="${esc(x.id)}" aria-label="Edit entry">⋯</button></li>`).join('');
  /* history */
- const S=all('sit');$('stats').innerHTML=[[best(),'longest streak'],[new Set(S.map(x=>x.date)).size,'days meditated'],[S.reduce((a,x)=>a+(x.min||0),0),'minutes']].map(([n,l])=>`<div><b>${n.toLocaleString()}</b>${l}</div>`).join('');
+ const S=all('sit');$('stats').innerHTML=[[new Set(S.map(x=>x.date)).size,'days meditated'],[S.reduce((a,x)=>a+(x.min||0),0),'minutes'],[all('challenge').filter(won).length,'challenges completed']].map(([n,l])=>`<div><b>${n.toLocaleString()}</b>${l}</div>`).join('');
  const m=mon||now.slice(0,7),f=day(m+'-01'),len=new Date(f.getFullYear(),f.getMonth()+1,0).getDate();
  $('month').textContent=f.toLocaleDateString(undefined,{month:'long',year:'numeric'});$('next').disabled=m>=now.slice(0,7);
- $('cal').innerHTML=[0,1,2,3,4,5,6].map(i=>`<span class="soft">${new Date(2023,0,1+i).toLocaleDateString(undefined,{weekday:'narrow'})}</span>`).join('')+'<span></span>'.repeat(f.getDay())+Array.from({length:len},(_,i)=>{const x=m+'-'+String(i+1).padStart(2,'0'),n=sits(x).length,b=sits(x,'breath').length;return `<button data-d="${x}" class="${n?'n':''} ${b?'b':''}" aria-pressed="${x===d}" ${x>now?'disabled':''} aria-label="${fmt(x)}, ${plural(n,'meditation')}${b?', breathwork':''}">${i+1}</button>`}).join('');
- $('cal-key').hidden=!all('breath').length;
+ $('cal').innerHTML=[0,1,2,3,4,5,6].map(i=>`<span class="soft">${new Date(2023,0,1+i).toLocaleDateString(undefined,{weekday:'narrow'})}</span>`).join('')+'<span></span>'.repeat(f.getDay())+Array.from({length:len},(_,i)=>{const x=m+'-'+String(i+1).padStart(2,'0'),n=sits(x).length,b=sits(x,'breath').length,
+  /* a band is rounded where a streak starts or ends, and runs on flat where it continues */
+  band=(k,c)=>sits(x,k).length?`class="${c}${sits(plus(x,-1),k).length?'':' s'}${sits(plus(x,1),k).length?'':' e'}"`:'';return `<button data-d="${x}" aria-pressed="${x===d}" ${x>now?'disabled':''} aria-label="${fmt(x)}, ${plural(n,'meditation')}${b?', breathwork':''}"><b ${band('sit','m1')}><u>${i+1}</u></b><i ${band('breath','b1')}></i></button>`}).join('');
+ $('streaks').innerHTML=[['sit','m1','Meditation'],['breath','b1','Breathwork']].map(([k,c,l])=>`<li><i class="${c}"></i><div class="t">${l} streak<small>${plural(streak(k),'day')} now, longest ${best(k)}</small></div></li>`).join('');
  $('top').innerHTML=[...names(),...names('breath')].sort((a,b)=>b.n-a.n).map(x=>`<li><div class="t">${esc(x.name)}</div><span class="soft">${plural(x.n,'time')}</span></li>`).join('');
  if(!ready){locked=true;document.querySelectorAll('main button').forEach(b=>b.disabled=true)}
 }
@@ -212,7 +220,7 @@ const on=(id,f)=>$(id).addEventListener('submit',e=>{e.preventDefault();if(ready
 /* add to the list, or bring back one that was removed */
 const keep=(name,min,kind='med')=>{const x=all(kind).find(y=>norm(y.name)===norm(name));return x?(x.hidden?save({...x,name,min,hidden:false}):Promise.resolve()):save(make(kind,{name,min}))};
 on('commit',()=>{const n=$('ch-name').value.trim(),c=current();if(!n||c&&doneOn(c).length<N)return;const t=today(),again=c&&norm(c.name)===norm(n)&&doneOn(c).includes(t),m=mins('ch-min');
- $('ch-name').value=$('ch-min').value='';chReset?.();if(c)save({...c,ended:t}).catch(()=>{});keep(n,m).catch(()=>{});
+ $('ch-name').value=$('ch-min').value='';chReset?.();if(c)save({...c,ended:t,completed:wonOn(c)}).catch(()=>{});keep(n,m).catch(()=>{});
  save(make('challenge',{name:n,min:m,start:again?plus(t,1):t})).then(()=>{toast('Committed. 30 leaves to go.');drift()},()=>{});scrollTo(0,0)});
 on('goal',()=>{const t=$('goal-text').value.trim();if(t){$('goal-text').value='';save(make('goal',{text:t})).catch(()=>{$('goal-text').value=t})}});
 $('j-add').onclick=()=>edit({kind:'benefit',text:'',date:at()});$('j-filter').onchange=e=>{e.target.blur();render()};
